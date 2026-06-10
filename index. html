@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MBG - Makan Bergizi Gratis</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Arial,sans-serif;
+    background:linear-gradient(135deg,#8BC6EC,#9599E2);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    overflow:hidden;
+}
+
+.box{
+    background:white;
+    padding:35px;
+    border-radius:20px;
+    text-align:center;
+    width:90%;
+    max-width:500px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.2);
+}
+
+h1{
+    color:#333;
+}
+
+p{
+    color:#666;
+}
+
+button{
+    border:none;
+    padding:12px 25px;
+    margin:10px;
+    border-radius:12px;
+    cursor:pointer;
+    font-size:18px;
+    transition:0.3s;
+}
+
+#yes{
+    background:#4CAF50;
+    color:white;
+}
+
+#no{
+    background:#F44336;
+    color:white;
+}
+
+#hasil{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+.food{
+    position:absolute;
+    font-size:30px;
+    animation:naik 4s linear forwards;
+}
+
+@keyframes naik{
+    from{
+        transform:translateY(0);
+        opacity:1;
+    }
+    to{
+        transform:translateY(-600px);
+        opacity:0;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="box">
+    <h1>🍽️ Makan Bergizi Gratis</h1>
+    <p>
+        Makanan bergizi membantu tubuh tetap sehat,
+        kuat, dan lebih fokus saat belajar.
+    </p>
+
+    <h3>Hari ini sudah siap makan bergizi?</h3>
+
+    <button id="yes">Siap! 💪</button>
+    <button id="no">Belum 😅</button>
+
+    <div id="hasil"></div>
+</div>
+
+<script>
+let yesScale = 1;
+let noScale = 1;
+
+const yes = document.getElementById("yes");
+const no = document.getElementById("no");
+const hasil = document.getElementById("hasil");
+
+no.onclick = () => {
+    yesScale += 0.25;
+    noScale -= 0.1;
+
+    if(noScale < 0.2) noScale = 0.2;
+
+    yes.style.transform = `scale(${yesScale})`;
+    no.style.transform = `scale(${noScale})`;
+};
+
+yes.onclick = () => {
+    hasil.innerHTML = "🎉 Mantap! Ayo hidup sehat dengan makanan bergizi!";
+
+    const foods = ["🍎","🥕","🥚","🥛","🍌","🥦"];
+
+    for(let i=0;i<40;i++){
+        let food = document.createElement("div");
+        food.className = "food";
+        food.innerHTML = foods[Math.floor(Math.random()*foods.length)];
+
+        food.style.left = Math.random()*window.innerWidth+"px";
+        food.style.bottom = "0px";
+
+        document.body.appendChild(food);
+
+        setTimeout(()=>{
+            food.remove();
+        },4000);
+    }
+};
+</script>
+
+</body>
+</html>
